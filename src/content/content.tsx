@@ -171,9 +171,12 @@ const ChatBox: React.FC<ChatBoxProps> = ({
     })
 
     if (error) {
+      console.error('[Content Script] AI Response Error:', error)
+      console.error('[Content Script] Error type:', typeof error)
+      console.error('[Content Script] Error details:', JSON.stringify(error, null, 2))
       const errorMessage: ChatHistory = {
         role: 'assistant',
-        content: error.message,
+        content: error.message || 'An unknown error occurred',
       }
       await saveChatHistory(problemName, [
         ...priviousChatHistory,
@@ -323,8 +326,8 @@ const ChatBox: React.FC<ChatBoxProps> = ({
             <DropdownMenuItem
               onClick={heandelClearChat}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor =
-                  'rgb(185 28 28 / 0.35)')
+              (e.currentTarget.style.backgroundColor =
+                'rgb(185 28 28 / 0.35)')
               }
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
             >
@@ -525,13 +528,13 @@ const ContentPage: React.FC = () => {
       document.removeEventListener('click', handleDocumentClick)
     }
   }, [])
-  ;(async () => {
-    const { getKeyModel, selectModel } = useChromeStorage()
-    const { model, apiKey } = await getKeyModel(await selectModel())
+    ; (async () => {
+      const { getKeyModel, selectModel } = useChromeStorage()
+      const { model, apiKey } = await getKeyModel(await selectModel())
 
-    setModal(model)
-    setApiKey(apiKey)
-  })()
+      setModal(model)
+      setApiKey(apiKey)
+    })()
 
   const heandelModel = (v: ValidModel) => {
     if (v) {

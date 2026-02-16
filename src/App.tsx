@@ -95,7 +95,7 @@ const Popup: React.FC = () => {
           </div>
           <div className="text-center">
             <h1 className=" font-bold text-3xl text-white">
-              LeetCode <span className="text-whisperOrange">Whisper</span>
+              LeetCode <span className="text-whisperOrange">Solver</span>
             </h1>
             <p className="text-sm text-muted-foreground">
               Your Companion to Beat LeetCode!

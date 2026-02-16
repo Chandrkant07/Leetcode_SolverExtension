@@ -24,6 +24,8 @@ export class ModalService {
    * @throws Will throw an error if the modal with the given name is not found.
    */
   selectModal(modalName: ValidModel, apiKey?: string) {
+    console.log(`[ModalService] Selecting modal: ${modalName}`)
+    console.log(`[ModalService] API key present: ${!!apiKey}, length: ${apiKey?.length || 0}`)
     if (modals[modalName]) {
       this.activeModal = modals[modalName]
       this.activeModal.init(apiKey)
